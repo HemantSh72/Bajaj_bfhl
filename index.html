@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .contact__container { justify-items: center; }
+        .contact__header { text-align: center; margin-bottom: 2.5rem; }
+        .contact__title {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.75rem;
+            font-size: var(--h1-font-size);
+            color: var(--title-color);
+        }
+    
+        .contact__box {
+            background-color: rgba(18, 28, 28, 0.5);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 2.5rem;
+            border-radius: 1.5rem;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 8px 24px hsla(180, 29%, 4%, 0.4);
+            width: 100%;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        body.light-theme .contact__box {
+            background-color: #ffffff;
+            box-shadow: 0 8px 24px rgba(0,0,0,0.05);
+        }
+
+        .contact__form {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            align-items: center;
+        }
+        .contact__group {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+        .contact__input {
+            width: 100%;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-color);
+            background-color: rgba(12, 20, 20, 0.5);
+            color: var(--title-color);
+            font-family: var(--body-font);
+            font-size: var(--normal-font-size);
+            transition: var(--transition);
+        }
+        body.light-theme .contact__input {
+            background-color: #f8f9fa;
+        }
+        .contact__input::placeholder { color: var(--text-color); }
+        .contact__input:focus { outline: none; border-color: var(--first-color); }
+        textarea.contact__input { resize: vertical; min-height: 150px; }
+        .btn {
+            display: inline-block;
+            background: var(--gradient-color);
+            color: #fff;
+            padding: 1rem 2rem;
+            border-radius: 0.5rem;
+            font-weight: var(--font-medium);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        
+        <section class="contact section" id="contact">
+            <div class="contact__container container">
+                <div class="contact__header">
+                </div>
+                <div class="contact__box">
+                    <form action="" class="contact__form">
+                        
+                        <textarea name="message" placeholder="Your Node Value" required class="contact__input"></textarea>
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const contactForm = document.querySelector('.contact__form');
+        const submitButton = contactForm.querySelector('button[type="submit"]');
+
+        contactForm.addEventListener('submit', function(e) {
+          e.preventDefault();
+        });
+    </script>
+</body>
+</html>
